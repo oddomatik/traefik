@@ -136,6 +136,14 @@ labels:
 | <a id="opt-spiffe-ids" href="#opt-spiffe-ids" title="#opt-spiffe-ids">`spiffe.ids`</a> | Defines the allowed SPIFFE IDs.<br />This takes precedence over the SPIFFE TrustDomain.                                                  | []      | No       |
 | <a id="opt-spiffe-trustDomain" href="#opt-spiffe-trustDomain" title="#opt-spiffe-trustDomain">`spiffe.trustDomain`</a> | Defines the SPIFFE trust domain.                                                                                                         | ""      | No       |
 
+## Response header size
+
+With the default HTTP proxy, Traefik uses Go's 10 MiB limit for response headers received from an upstream server.
+Traefik does not expose a setting to change this limit. It is separate from
+[`forwardingTimeouts.responseHeaderTimeout`](#opt-forwardingTimeouts-responseHeaderTimeout), which limits how long Traefik waits for those headers,
+and the [entry point's `http.maxHeaderBytes`](../../../install-configuration/entrypoints.md#opt-http-maxHeaderBytes),
+which limits **request** headers received from clients.
+
 ## Invalid TLS Options
 
 By default, when the TLS options of a servers transport are invalid, for instance an unknown cipher suite or key exchange,
